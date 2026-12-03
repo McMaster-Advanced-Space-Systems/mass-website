@@ -11,6 +11,9 @@ export type Media = {
   alt: string;
   /** CSS object-position, to keep faces in frame when the photo is cropped. */
   position?: string;
+  /** "contain" shows the whole image instead of cropping it to fill, for
+      cutouts and product shots. Defaults to "cover". */
+  fit?: "cover" | "contain";
 };
 
 export type Phase = { title: string; description: string };
@@ -216,9 +219,9 @@ export const PROJECTS: Project[] = [
       heading: "The Instrument & How It Works",
       eyebrow: "Portable radio telescope",
       media: {
-        image: "/projects/stellarscope/cad.png",
-        alt: "CAD render of the Stellarscope radio telescope on its mount",
-        position: "center 30%",
+        image: "/projects/stellarscope/telescope-model.webp",
+        alt: "Radio telescope: a silver parabolic dish with a feed arm and receiver box, on a motorised tripod mount",
+        fit: "contain",
       },
       overviewTitle: "Listening to the 1420.405 MHz hydrogen line",
       overview:
