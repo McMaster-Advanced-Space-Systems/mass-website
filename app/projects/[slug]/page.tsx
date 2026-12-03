@@ -51,7 +51,7 @@ function Photo({ media, sizes, priority }: { media: Media; sizes: string; priori
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover"
+        className={media.fit === "contain" ? "object-contain p-6 sm:p-8" : "object-cover"}
         style={media.position ? { objectPosition: media.position } : undefined}
       />
     );
@@ -210,7 +210,14 @@ export default async function ProjectPage({ params }: Props) {
           {/* ───── Instrument ───── */}
           <Section heading={instrument.heading} eyebrow={instrument.eyebrow}>
             <div className="grid gap-5 lg:grid-cols-[2fr_3fr]">
-              <div className={`relative min-h-[20rem] overflow-hidden ${CARD}`}>
+              <div
+                className={`relative min-h-[24rem] overflow-hidden ${CARD}`}
+                style={
+                  instrument.media.fit === "contain"
+                    ? { background: "radial-gradient(circle at 50% 38%, #4a4e57 0%, #25272c 58%, #161616 100%)" }
+                    : undefined
+                }
+              >
                 <Photo media={instrument.media} sizes="(max-width: 1024px) 100vw, 40vw" />
               </div>
               <div className="grid gap-5">
