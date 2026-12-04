@@ -18,8 +18,8 @@ const NAV_LINKS = [
 ];
 
 const PROJECT_GROUPS = [
-  { label: "CURRENT", status: "current" },
-  { label: "PAST", status: "past" },
+  { label: "ACTIVE", status: "current" },
+  { label: "COMPLETE", status: "past" },
 ] as const;
 
 export default function Nav() {
@@ -93,28 +93,30 @@ export default function Nav() {
             >
               Projects
             </Link>
-            <div className="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition-opacity duration-300 ease-out group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <div className="rounded-lg border border-white/10 bg-[#1a1a1a] p-3 shadow-xl">
-                {PROJECT_GROUPS.map(({ label, status }) => {
+            <div className="invisible absolute -left-2 top-full z-50 w-[140px] pt-2 opacity-0 transition-opacity duration-200 ease-out group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="border border-[#2f2f33] bg-[rgba(21,21,23,0.96)] px-4 py-3.5">
+                {PROJECT_GROUPS.map(({ label, status }, index) => {
                   const projects = PROJECTS.filter(
                     (project) => project.status === status,
                   );
                   if (projects.length === 0) return null;
 
                   return (
-                    <section key={status} className="py-1">
-                      <h2 className="px-3 py-2 text-xs font-medium uppercase tracking-[0.08em] text-[#929297]">
+                    <section key={status} className={index > 0 ? "mt-3.5" : undefined}>
+                      <h2 className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#6b6b70]">
                         {label}
                       </h2>
-                      {projects.map((project) => (
-                        <Link
-                          key={project.slug}
-                          href={`/projects/${project.slug}`}
-                          className="block rounded-md px-3 py-2 text-sm font-medium text-[#d6d6da] transition-colors hover:text-white"
-                        >
-                          {project.name}
-                        </Link>
-                      ))}
+                      <div className="mt-1.5">
+                        {projects.map((project) => (
+                          <Link
+                            key={project.slug}
+                            href={`/projects/${project.slug}`}
+                            className="block py-1.5 text-[15px] font-medium tracking-[-0.01em] text-[#d6d6da] transition-colors hover:text-white"
+                          >
+                            {project.name}
+                          </Link>
+                        ))}
+                      </div>
                     </section>
                   );
                 })}
