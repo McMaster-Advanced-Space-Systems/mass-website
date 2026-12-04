@@ -9,10 +9,12 @@ import { PROJECTS } from "./projects/data";
 import logo from "../public/logo.png";
 import name from "../public/name.png";
 
+/* Links after Home and Projects. `match` lists extra paths that keep the link
+   marked as current (Our team lives under About, Recruitment under Get involved). */
 const NAV_LINKS = [
-  { label: "OUR TEAM", href: "/mass-team" },
-  { label: "ABOUT US", href: "/about" },
-  { label: "CONTACT US", href: "/contact" },
+  { label: "Events", href: "/events", match: [] as string[] },
+  { label: "About", href: "/about", match: ["/mass-team"] },
+  { label: "Get involved", href: "/contact", match: ["/recruitment"] },
 ];
 
 const PROJECT_GROUPS = [
@@ -24,20 +26,20 @@ export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const isActive = (href: string) => href !== "#" && pathname === href;
+  const isActive = (href: string, match: string[] = []) =>
+    href !== "#" && (pathname === href || match.includes(pathname));
   const isProjectsActive = pathname.startsWith("/projects");
 
-  const linkClass = (href: string) =>
-    `rounded-lg px-3 py-2 text-xs font-semibold transition-colors lg:text-sm ${isActive(href)
-      ? "text-[var(--mass-highlight)]"
-      : "text-slate-200 hover:text-[var(--mass-highlight)]"
+  const linkClass = (active: boolean) =>
+    `px-1 py-2 text-[15px] font-medium tracking-[-0.01em] underline-offset-[6px] transition-colors ${
+      active ? "text-white underline decoration-white" : "text-[#d6d6da] hover:text-white"
     }`;
 
   return (
     <nav
       aria-label="Primary"
       className="fixed inset-x-0 top-0 z-50"
-      style={{ fontFamily: "var(--font-julius-sans-one)" }}
+      style={{ fontFamily: 'var(--font-inter), "Helvetica Neue", Arial, sans-serif' }}
     >
       <div
         aria-hidden
@@ -49,7 +51,7 @@ export default function Nav() {
           WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
         }}
       />
-      <div className="mx-auto flex max-w-page items-center justify-between py-6">
+      <div className="mx-auto flex max-w-page items-center justify-between px-6 py-6 sm:px-12">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -79,21 +81,17 @@ export default function Nav() {
           <Link
             href="/"
             aria-current={isActive("/") ? "page" : undefined}
-            className={linkClass("/")}
+            className={linkClass(isActive("/"))}
           >
-            HOME
+            Home
           </Link>
           <div className="group relative">
             <Link
               href="/projects"
               aria-current={isProjectsActive ? "page" : undefined}
-              className={`rounded-lg px-3 py-2 text-xs font-semibold transition-colors lg:text-sm ${
-                isProjectsActive
-                  ? "text-[var(--mass-highlight)]"
-                  : "text-slate-200 hover:text-[var(--mass-highlight)]"
-              }`}
+              className={linkClass(isProjectsActive)}
             >
-              PROJECTS
+              Projects
             </Link>
             <div className="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition-opacity duration-300 ease-out group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <div className="rounded-lg border border-white/10 bg-[#1a1a1a] p-3 shadow-xl">
@@ -105,14 +103,14 @@ export default function Nav() {
 
                   return (
                     <section key={status} className="py-1">
-                      <h2 className="px-3 py-2 text-[10px] font-bold tracking-wider text-slate-400">
+                      <h2 className="px-3 py-2 text-xs font-medium uppercase tracking-[0.08em] text-[#929297]">
                         {label}
                       </h2>
                       {projects.map((project) => (
                         <Link
                           key={project.slug}
                           href={`/projects/${project.slug}`}
-                          className="block rounded-md px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:text-[var(--mass-highlight)] lg:text-sm"
+                          className="block rounded-md px-3 py-2 text-sm font-medium text-[#d6d6da] transition-colors hover:text-white"
                         >
                           {project.name}
                         </Link>
@@ -123,12 +121,12 @@ export default function Nav() {
               </div>
             </div>
           </div>
-          {NAV_LINKS.map(({ label, href }) => (
+          {NAV_LINKS.map(({ label, href, match }) => (
             <Link
               key={label}
               href={href}
-              aria-current={isActive(href) ? "page" : undefined}
-              className={linkClass(href)}
+              aria-current={isActive(href, match) ? "page" : undefined}
+              className={linkClass(isActive(href, match))}
             >
               {label}
             </Link>
@@ -162,30 +160,26 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div id="mobile-menu" className="flex flex-col gap-1 px-4 pb-4 md:hidden">
+        <div id="mobile-menu" className="flex flex-col gap-1 px-4 pb-4 sm:px-10 md:hidden">
           <Link
             href="/"
             onClick={() => setOpen(false)}
             aria-current={isActive("/") ? "page" : undefined}
-            className={`rounded-lg px-3 py-3 text-sm font-semibold transition-colors ${
-              isActive("/")
-                ? "text-[var(--mass-highlight)]"
-                : "text-slate-200 hover:text-[var(--mass-highlight)]"
+            className={`rounded-lg px-3 py-3 text-base font-medium transition-colors ${
+              isActive("/") ? "text-white underline underline-offset-[6px]" : "text-[#d6d6da] hover:text-white"
             }`}
           >
-            HOME
+            Home
           </Link>
           <Link
             href="/projects"
             onClick={() => setOpen(false)}
             aria-current={isProjectsActive ? "page" : undefined}
-            className={`rounded-lg px-3 py-3 text-sm font-semibold transition-colors ${
-              isProjectsActive
-                ? "text-[var(--mass-highlight)]"
-                : "text-slate-200 hover:text-[var(--mass-highlight)]"
+            className={`rounded-lg px-3 py-3 text-base font-medium transition-colors ${
+              isProjectsActive ? "text-white underline underline-offset-[6px]" : "text-[#d6d6da] hover:text-white"
             }`}
           >
-            PROJECTS
+            Projects
           </Link>
           <div className="pl-3">
             {PROJECT_GROUPS.map(({ label, status }) => {
@@ -196,7 +190,7 @@ export default function Nav() {
 
               return (
                 <section key={status} className="py-1">
-                  <h2 className="px-3 py-2 text-[10px] font-bold tracking-wider text-slate-400">
+                  <h2 className="px-3 py-2 text-xs font-medium uppercase tracking-[0.08em] text-[#929297]">
                     {label}
                   </h2>
                   {projects.map((project) => (
@@ -205,7 +199,7 @@ export default function Nav() {
                       href={`/projects/${project.slug}`}
                       onClick={() => setOpen(false)}
                       aria-current={pathname === `/projects/${project.slug}` ? "page" : undefined}
-                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 transition-colors hover:text-[var(--mass-highlight)]"
+                      className="block rounded-lg px-3 py-2 text-sm font-medium text-[#d6d6da] transition-colors hover:text-white"
                     >
                       {project.name}
                     </Link>
@@ -214,16 +208,15 @@ export default function Nav() {
               );
             })}
           </div>
-          {NAV_LINKS.map(({ label, href }) => (
+          {NAV_LINKS.map(({ label, href, match }) => (
             <Link
               key={label}
               href={href}
               onClick={() => setOpen(false)}
-              aria-current={isActive(href) ? "page" : undefined}
-              className={`rounded-lg px-3 py-3 text-sm font-semibold transition-colors ${isActive(href)
-                  ? "text-[var(--mass-highlight)]"
-                  : "text-slate-200 hover:text-[var(--mass-highlight)]"
-                }`}
+              aria-current={isActive(href, match) ? "page" : undefined}
+              className={`rounded-lg px-3 py-3 text-base font-medium transition-colors ${
+                isActive(href, match) ? "text-white underline underline-offset-[6px]" : "text-[#d6d6da] hover:text-white"
+              }`}
             >
               {label}
             </Link>

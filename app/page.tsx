@@ -326,7 +326,7 @@ export default function Home() {
               Every event is announced on Instagram first.
             </p>
             <div className="flex flex-wrap items-center gap-6">
-              <TextLink href="/about">About our events</TextLink>
+              <TextLink href="/events">About our events</TextLink>
               <TextLink href={INSTAGRAM} external>
                 Follow on Instagram
               </TextLink>
