@@ -180,3 +180,12 @@ h6 {
 textarea.contact-input {
   resize: none;
 }
+
+/* Home page: Inter only, including headings (the global heading rule above
+   would otherwise switch them to Archivo Narrow). */
+.mass-home,
+.mass-home h1,
+.mass-home h2,
+.mass-home h3 {
+  font-family: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+}

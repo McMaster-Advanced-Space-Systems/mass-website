@@ -1,403 +1,408 @@
-﻿"use client";
-
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { FaHandshake, FaTrophy, FaUsers, FaWrench } from "react-icons/fa";
 import Nav from "./nav";
 import Footer from "./footer";
-import { PROJECTS, type Project } from "./projects/data";
 import background from "../public/background.jpg";
+import industryNight from "../public/home/industry-night.jpg";
+import teamLaunch from "../public/home/team-launch.jpg";
+import stellarscopeModel from "../public/projects/stellarscope/telescope-model.webp";
+import stratogenePayload from "../public/projects/stratogene/payload.png";
 
-const MONO = "var(--font-space-mono), ui-monospace, monospace";
-const BODY =
-  '"Akzidenz-Grotesk", "Akzidenz-Grotesk Pro", var(--font-inter), "Helvetica Neue", Arial, sans-serif';
+/*
+  Home page. One idea per section, alternating white / black / grey backgrounds
+  with hard edges and a soft corner gradient on each. Type is Inter only (see
+  `.mass-home` in globals.css). Content that still needs real assets:
+    - SPONSORS: add logos and the logo row appears.
+    - SOLARIS has no finished-build image yet, so it shows an "In development" panel.
+*/
 
-const PILLARS = [
-  {
-    icon: FaWrench,
-    title: "Hands-On",
-    body: "Real-world engineering experience designing, building, and flying advanced payloads",
-  },
-  {
-    icon: FaUsers,
-    title: "Mentorship",
-    body: "Students from every discipline learning from each other, with no experience required to start",
-  },
-  {
-    icon: FaTrophy,
-    title: "Projects",
-    body: "Building advanced payloads for CAN-SBX and CAN-ARX, hosted by SEDS Canada",
-  },
-  {
-    icon: FaHandshake,
-    title: "Professional Growth",
-    body: "Helping students find co-ops, connect with industry, and build careers beyond MASS",
-  },
-];
+const INSTAGRAM = "https://www.instagram.com/mcmasteradvancedspacesystems";
 
 const STATS = [
-  { value: "1", label: "Active Projects" },
-  { value: "3", label: "Total Projects" },
-  { value: "6", label: "Technical Teams" },
-  { value: "80+", label: "Active Team Members" },
-  { value: "3+", label: "Years Building" },
+  { value: "190+", label: "Members" },
+  { value: "3", label: "Projects" },
+  { value: "6", label: "Technical teams" },
+  { value: "200+", label: "Industry night guests" },
+  { value: "10+", label: "Engineering disciplines" },
+  { value: "3+", label: "Years building" },
 ];
 
-{/* Body of homepage */}
-export default function Home() {
-  const palette = {
-    black: "var(--mass-ink)",
-    gray: "var(--mass-gray)",
-    white: "var(--mass-paper)",
-    blue: "var(--mass-primary)",
-    darkBlue: "var(--mass-primary)",
-    red: "var(--mass-secondary)",
-    highlight: "var(--mass-highlight)",
-    surface: "var(--mass-surface)",
-  };
+type HomeProject = {
+  slug: string;
+  name: string;
+  meta: string;
+  live?: boolean;
+  blurb: string;
+  image?: typeof stellarscopeModel;
+  alt: string;
+};
 
+const PROJECTS: HomeProject[] = [
+  {
+    slug: "solaris",
+    name: "SOLARIS",
+    meta: "Active · 2026–2027",
+    live: true,
+    blurb: "Does the atmosphere bend a laser? SOLARIS flies to 30 km to find out.",
+    alt: "SOLARIS payload",
+  },
+  {
+    slug: "stellarscope",
+    name: "Stellarscope",
+    meta: "Completed · 2023–2024",
+    blurb:
+      "A radio telescope that collapses for transport. Used in Quebec to measure the Sun and our galaxy.",
+    image: stellarscopeModel,
+    alt: "The finished Stellarscope radio telescope: a silver dish with a feed arm on a tripod",
+  },
+  {
+    slug: "stratogene",
+    name: "StratoGene",
+    meta: "Completed · 2023–2024",
+    blurb: "The first biology in CAN-SBX. E. coli and yeast, flown past 30 km.",
+    image: stratogenePayload,
+    alt: "The finished StratoGene payload: a hexagonal black frame between two pale green plates",
+  },
+];
+
+const EVENT_TYPES = [
+  { name: "Industry nights", body: "Meet our sponsors and industry guests." },
+  { name: "Workshops", body: "Learn the skills we use on our projects." },
+  { name: "Talks", body: "Hear from people working in space and engineering." },
+];
+
+const WAYS_IN = [
+  { name: "Join", body: "Open year round. No experience needed." },
+  { name: "Sponsor", body: "Support the club with funding or equipment." },
+  { name: "Collaborate", body: "Partner with us on a project or event." },
+];
+
+/** Sponsor logos: { name, logo (static import), href? }. Empty until real logos exist. */
+const SPONSORS: { name: string; logo: typeof stellarscopeModel; href?: string }[] = [];
+
+/** Soft corner glow. Each section lights from a different direction. */
+const glow = (tone: "dark" | "light", at: string) =>
+  `radial-gradient(ellipse 90% 120% at ${at}, ${
+    tone === "dark" ? "rgba(255,255,255,0.09)" : "rgba(0,0,0,0.07)"
+  } 0%, rgba(255,255,255,0) 65%)`;
+
+const wrap = "mx-auto w-full max-w-page px-6 sm:px-12";
+const h2 =
+  "text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]";
+
+function TextLink({
+  href,
+  children,
+  external,
+  tone = "dark",
+}: {
+  href: string;
+  children: React.ReactNode;
+  external?: boolean;
+  tone?: "dark" | "light";
+}) {
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: palette.black, color: palette.white }}>
+    <Link
+      href={href}
+      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+      className={`text-base font-medium tracking-[-0.01em] underline underline-offset-4 transition-colors ${
+        tone === "light"
+          ? "decoration-[#6b6b70] hover:decoration-[#111]"
+          : "decoration-[#929297] hover:decoration-white"
+      }`}
+    >
+      {children} <span aria-hidden>→</span>
+    </Link>
+  );
+}
 
-      <div className="fixed inset-0 z-0" aria-hidden="true">
+function Rows({
+  items,
+  line,
+  nameWidth,
+  muted,
+}: {
+  items: { name: string; body: string }[];
+  line: string;
+  nameWidth: string;
+  muted: string;
+}) {
+  return (
+    <div className="flex flex-col">
+      {items.map((item) => (
+        <div
+          key={item.name}
+          className="flex flex-col gap-1 border-t py-[18px] sm:flex-row sm:items-baseline sm:gap-6"
+          style={{ borderColor: line }}
+        >
+          <span
+            className="shrink-0 text-xl font-medium tracking-[-0.02em] sm:w-[var(--name-w)]"
+            style={{ "--name-w": nameWidth } as React.CSSProperties}
+          >
+            {item.name}
+          </span>
+          <span className="text-base leading-6" style={{ color: muted }}>
+            {item.body}
+          </span>
+        </div>
+      ))}
+      <div className="border-t" style={{ borderColor: line }} />
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="mass-home" style={{ backgroundColor: "#151517", color: "#fff" }}>
+      <Nav />
+
+      {/* Hero */}
+      <section className="relative flex min-h-[760px] flex-col justify-center overflow-hidden bg-[#0d0d0d]">
         <Image
           src={background}
-          alt=""
+          alt="A view of Earth from orbit at night"
           fill
           priority
-          unoptimized
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-black/70" />
-      </div>
-      <Nav />
-
-      {/* Title */}
-      <section
-        className="relative z-10 flex items-center justify-center px-6 pt-25 min-h-screen"
-      >
-        <div className="w-full max-w-6xl text-center">
-          <div
-            className="animate-fade-up mb-6 flex items-center justify-center gap-3"
-            style={{ animationDelay: "0.02s" }}
-            aria-hidden
-          >
-            <span style={{ width: "2.5rem", height: "1px", backgroundColor: "rgba(245, 245, 245, 0.45)" }} />
-            <span
-              style={{
-                fontFamily: MONO,
-                color: "rgba(245, 245, 245, 0.7)",
-                fontSize: "0.7rem",
-                fontWeight: 700,
-                letterSpacing: "0.3em",
-              }}
-            >
-              EST. 2024
-            </span>
-            <span style={{ width: "2.5rem", height: "1px", backgroundColor: "rgba(245, 245, 245, 0.45)" }} />
-          </div>
-
-          <h1
-            className="animate-fade-up px-2 text-center"
-            style={{
-              animationDelay: "0.05s",
-              fontFamily: "var(--font-michroma), sans-serif",
-              fontWeight: 400,
-              fontSize: "clamp(1.9rem, 6vw, 4.25rem)",
-              lineHeight: 1.2,
-              letterSpacing: "-0.01em",
-              color: palette.white,
-              textWrap: "balance",
-            }}
-          >
-            <span className="sm:block">McMaster Advanced</span>{" "}
-            <span className="sm:block">Space Systems</span>
-          </h1>
-
-          <div
-            aria-hidden
-            className="animate-fade-up mx-auto mt-8 h-[3px] w-16"
-            style={{ backgroundColor: "var(--mass-secondary)", animationDelay: "0.1s" }}
-          />
-
-          <p
-            className="animate-fade-up mx-auto mt-8 max-w-xl px-2 text-lg leading-8 sm:text-xl sm:leading-9"
-            style={{ color: "rgba(245, 245, 245, 0.85)", animationDelay: "0.15s" }}
-          >
-            A student-run club building real projects in space, aerospace, and everything that supports them.
-          </p>
-
-          {/* Buttons: same treatment as the contact form's submit button */}
-          <div
-            className="animate-fade-up mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center"
-            style={{ animationDelay: "0.25s" }}
-          >
-            <Link
-              href="/contact"
-              className="inline-flex min-h-12 items-center justify-center gap-2 px-9 py-3.5 text-[0.75rem] font-bold tracking-[0.12em] uppercase transition-colors duration-200 hover:bg-white/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mass-paper)]"
-              style={{
-                fontFamily: MONO,
-                backgroundColor: "var(--mass-paper)",
-                color: "var(--mass-ink)",
-              }}
-            >
-              Join Our Team <span aria-hidden>→</span>
-            </Link>
-
-            <Link
-              href="/projects"
-              className="inline-flex min-h-12 items-center justify-center gap-2 border px-9 py-3.5 text-[0.75rem] font-bold tracking-[0.12em] uppercase transition-colors duration-200 hover:border-[var(--mass-paper)] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mass-paper)]"
-              style={{
-                fontFamily: MONO,
-                color: "var(--mass-paper)",
-                borderColor: "rgba(245, 245, 245, 0.4)",
-                backgroundColor: "rgba(16, 16, 16, 0.35)",
-              }}
-            >
-              Explore Projects <span aria-hidden>→</span>
-            </Link>
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(13,13,13,0.88) 0%, rgba(13,13,13,0.5) 55%, rgba(13,13,13,0.15) 100%)",
+          }}
+        />
+        <div className={`${wrap} relative pt-40 pb-28`}>
+          <div className="flex max-w-[960px] flex-col gap-7">
+            <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#d6d6da]">
+              McMaster Advanced Space Systems
+            </p>
+            <h1 className="text-[clamp(2.75rem,7.5vw,6rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
+              Real space problems.
+              <br />
+              Built by students.
+            </h1>
+            <p className="max-w-[46ch] text-[clamp(1.05rem,1.8vw,1.375rem)] leading-[1.45] tracking-[-0.01em] text-[#e6e6ea]">
+              We are McMaster students working on a range of space and aerospace projects,
+              with stakeholders in both academic and industrial settings. No experience needed.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-10 gap-y-4 text-xl font-medium tracking-[-0.03em]">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-3 border-b border-white pb-2.5 text-white transition-opacity hover:opacity-80"
+              >
+                Get involved <span aria-hidden>→</span>
+              </Link>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-3 border-b border-[#2f2f33] pb-2.5 text-[#bdbdc2] transition-colors hover:border-white hover:text-white"
+              >
+                See projects <span aria-hidden>→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <main
-        className="relative z-10 w-full pb-12"
-        style={{ backgroundColor: "rgba(16, 16, 16, 0.85)" }}
+      {/* Numbers: white */}
+      <section
+        style={{
+          background: `${glow("light", "100% 100%")}, #ffffff`,
+          color: "#111111",
+        }}
       >
-
-        {/* Stats bar */}
-        <div className="mx-auto grid max-w-page grid-cols-2 sm:grid-cols-5">
-          {STATS.map((stat, index) => (
-            <div
-              key={stat.label}
-              className="flex flex-col items-center justify-center gap-1 px-4 py-8 text-center"
-              style={{
-                borderColor: "rgba(255, 255, 255, 0.1)",
-                borderLeftWidth: index === 0 ? 0 : "1px",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: MONO,
-                  fontWeight: 700,
-                  fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
-                  color: palette.white,
-                  lineHeight: 1,
-                }}
-              >
-                {stat.value}
-              </span>
-              <span
-                style={{
-                  fontFamily: MONO,
-                  fontSize: "0.65rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.15em",
-                  color: "rgba(255, 255, 255, 0.5)",
-                  textTransform: "uppercase",
-                }}
-              >
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Who we are description */}
-        <section className="mx-auto w-full max-w-4xl px-6 pb-20 pt-20 text-center">
-          <h2
-            style={{
-              fontFamily: "Michroma, sans-serif",
-              color: palette.white,
-              fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-              lineHeight: 1,
-              letterSpacing: "-0.02em",
-              marginBottom: "2.5rem",
-            }}
-          >
-            Who we are
-          </h2>
-          <div
-            style={{
-              fontFamily: BODY,
-              color: palette.white,
-              fontSize: "1.1rem",
-              lineHeight: "1.9",
-              opacity: 0.6,
-            }}
-          >
-            <p>
-              McMaster Advanced Space Systems (MASS) is a student-led team focused on
-              advancing space research and inspiring the next generation of engineers.
-              Founded in 2023, our projects have taken part in challenges such as
-              CAN-SBX and CAN-ARX, hosted by SEDS Canada.
-            </p>
-            <p style={{ marginTop: "1.5rem" }}>
-              Since 2023, our members have competed in CAN-SBX and CAN-ARX,
-              collaborated across disciplines, and transformed ambitious ideas into
-              working hardware.
+        <div className={`${wrap} flex flex-col gap-7 pt-14 pb-14`}>
+          <div className="flex flex-col gap-3">
+            <h2 className={h2}>MASS in numbers</h2>
+            <p className="text-xl leading-[1.55] tracking-[-0.01em] text-[#4a4a4f]">
+              MASS is a student-run club that designs, builds and tests real hardware for space
+              research. Members from every engineering discipline work side by side on our
+              projects, and we host industry nights, workshops and talks along the way.
             </p>
           </div>
-        </section>
-
-
-        {/* Pillar cards */}
-        <div className="mx-auto grid max-w-page grid-cols-1 items-stretch gap-6 px-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((pillar, index) => (
-            <PillarCard key={pillar.title} pillar={pillar} index={index} />
-          ))}
-        </div>
-
-        {/* Our project cards */}
-        <div className="w-full pt-24 md:pt-32">
-          <div className="mx-auto mb-9 flex w-full max-w-page flex-wrap items-end justify-between gap-4 px-6">
-            <h2
-              className="animate-fade-up text-left"
-              style={{
-                fontFamily: "Michroma, sans-serif",
-                color: palette.white,
-                fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)",
-                lineHeight: "0.9",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Our Projects
-            </h2>
-            <Link
-              href="/projects"
-              className="text-sm text-slate-400 transition-colors hover:text-white"
-              style={{ fontFamily: MONO }}
-            >
-              All projects <span aria-hidden>→</span>
-            </Link>
-          </div>
-
-          <div className="mx-auto grid w-full max-w-page gap-6 px-6 pb-24 sm:grid-cols-2 lg:grid-cols-3">
-            {PROJECTS.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+          <div className="grid grid-cols-2 gap-x-10 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="border-t border-[#dcdcdc] pt-5">
+                <p className="text-[clamp(2.25rem,4vw,3.5rem)] font-semibold leading-none tracking-[-0.04em]">
+                  {stat.value}
+                </p>
+                <p className="mt-4 max-w-[16ch] text-base leading-[1.4] text-[#4a4a4f]">
+                  {stat.label}
+                </p>
+              </div>
             ))}
           </div>
         </div>
-      </main>
+      </section>
 
-      <div className="relative z-10">
-        <Footer />
-      </div>
-    </div>
-  );
-}
+      {/* Projects: black, no card chrome */}
+      <section
+        style={{ background: `${glow("dark", "0% 0%")}, #151517`, color: "#fff" }}
+      >
+        <div className={`${wrap} flex flex-col gap-10 pt-14 pb-24`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 className={h2}>Our projects</h2>
+            <TextLink href="/projects">All projects</TextLink>
+          </div>
+          <div className="grid gap-12 md:grid-cols-3">
+            {PROJECTS.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="group flex flex-col gap-8 border-t border-[#2f2f33] pt-8"
+              >
+                <div
+                  className="flex h-[420px] items-center justify-center"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at 50% 55%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 68%)",
+                  }}
+                >
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.alt}
+                      sizes="(max-width: 768px) 90vw, 33vw"
+                      className="max-h-[392px] w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-[260px] w-[72%] items-center justify-center rounded-xl border border-white/10 text-sm tracking-[0.04em] text-[#929297]">
+                      In development
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-col gap-3">
+                  <p
+                    className="flex items-center text-xs font-medium uppercase tracking-[0.08em]"
+                    style={{ color: project.live ? "#fff" : "#929297" }}
+                  >
+                    {project.live && (
+                      <span
+                        aria-hidden
+                        className="mr-2 inline-block h-2 w-2 rounded-full bg-white"
+                      />
+                    )}
+                    {project.meta}
+                  </p>
+                  <span className="text-[2rem] font-medium leading-[1.05] tracking-[-0.035em]">
+                    {project.name}
+                  </span>
+                  <span className="max-w-[36ch] text-base leading-6 text-[#bdbdc2]">
+                    {project.blurb}
+                  </span>
+                  <span className="mt-2 text-base font-medium underline decoration-[#929297] underline-offset-4 group-hover:decoration-white">
+                    See the project <span aria-hidden>→</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-function PillarCard({
-  pillar,
-  index,
-}: {
-  pillar: (typeof PILLARS)[number];
-  index: number;
-}) {
-  const [hover, setHover] = useState(false);
-  const Icon = pillar.icon;
+      {/* Events: grey, photo left */}
+      <section
+        style={{ background: `${glow("dark", "100% 50%")}, #2a2a2d`, color: "#fff" }}
+      >
+        <div
+          className={`${wrap} grid items-start gap-12 pt-14 pb-24 lg:grid-cols-[7fr_5fr] lg:gap-16`}
+        >
+          <Image
+            src={industryNight}
+            alt="Two MASS members at an Industry night, looking at a clipboard together"
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="aspect-[3/2] w-full rounded-xl object-cover"
+            style={{ objectPosition: "50% 40%" }}
+          />
+          <div className="flex flex-col gap-7">
+            <h2 className={h2}>Our events</h2>
+            <p className="max-w-[44ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
+              Open to every discipline. Here is what we run:
+            </p>
+            <Rows items={EVENT_TYPES} line="#434347" nameWidth="170px" muted="#c9c9ce" />
+            <p className="max-w-[44ch] text-[1.0625rem] leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
+              Every event is announced on Instagram first.
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              <TextLink href="/about">About our events</TextLink>
+              <TextLink href={INSTAGRAM} external>
+                Follow on Instagram
+              </TextLink>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  return (
-    <div
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      className="animate-fade-up flex flex-col items-center gap-4 rounded-2xl border p-8 text-center transition-all duration-200 hover:-translate-y-1"
-      style={{
-        animationDelay: `${index * 0.08}s`,
-        backgroundColor: "var(--mass-surface)",
-        borderColor: hover ? "var(--mass-primary)" : "rgba(255, 255, 255, 0.08)",
-      }}
-    >
-      <span
-        className="flex h-14 w-14 items-center justify-center rounded-full transition-colors duration-200"
+      {/* Sponsors: white */}
+      <section
         style={{
-          backgroundColor: "#242424",
-          color: hover ? "var(--mass-highlight)" : "var(--mass-paper)",
+          background: `${glow("light", "0% 100%")}, #ffffff`,
+          color: "#111111",
         }}
       >
-        <Icon size={22} aria-hidden />
-      </span>
-      <h3
-        className="text-lg font-semibold"
-        style={{ color: "var(--mass-paper)" }}
-      >
-        {pillar.title}
-      </h3>
-      <p
-        className="text-sm leading-6 text-slate-400"
-        style={{ fontFamily: BODY }}
-      >
-        {pillar.body}
-      </p>
-    </div>
-  );
-}
+        <div className={`${wrap} flex flex-col gap-7 pt-14 pb-24`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 className={h2}>Our sponsors</h2>
+            <TextLink href="/contact" tone="light">
+              Become a sponsor
+            </TextLink>
+          </div>
+          <p className="max-w-[62ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#4a4a4f]">
+            Our sponsors support the club with funding, equipment, or both. That support goes
+            straight into the hardware we build, and our industry nights give sponsors a chance
+            to meet our members.
+          </p>
+          {SPONSORS.length > 0 && (
+            <div className="mt-3 grid grid-cols-2 gap-12 md:grid-cols-4">
+              {SPONSORS.map((sponsor) => (
+                <div key={sponsor.name} className="border-t border-[#dcdcdc] pt-6">
+                  <Image
+                    src={sponsor.logo}
+                    alt={sponsor.name}
+                    className="h-24 w-auto object-contain object-left"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
 
-function ProjectCard({ project }: { project: Project }) {
-  const photo = project.card ?? project.hero;
-  const active = project.status === "current";
-
-  return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-white/25 hover:shadow-2xl hover:shadow-black/60"
-      style={{ backgroundColor: "var(--mass-surface)" }}
-    >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-        <Image
-          src={photo.image ?? "/earth.jpg"}
-          alt={photo.alt}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          style={photo.position ? { objectPosition: photo.position } : undefined}
-        />
-        <span
-          className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[0.65rem] tracking-[0.14em] uppercase backdrop-blur-sm"
-          style={{
-            fontFamily: MONO,
-            color: active ? "var(--mass-highlight)" : "var(--mass-paper)",
-            borderColor: active ? "rgba(247,144,31,0.5)" : "rgba(245,245,245,0.3)",
-            backgroundColor: "rgba(10,10,10,0.65)",
-          }}
+      {/* Get involved: black, photo right */}
+      <section
+        style={{ background: `${glow("dark", "100% 0%")}, #151517`, color: "#fff" }}
+      >
+        <div
+          className={`${wrap} grid items-start gap-12 pt-14 pb-24 lg:grid-cols-[5fr_7fr] lg:gap-16`}
         >
-          <span
-            aria-hidden
-            className="h-1.5 w-1.5 rounded-full"
-            style={{ backgroundColor: active ? "var(--mass-highlight)" : "var(--mass-primary)" }}
+          <div className="flex flex-col gap-7">
+            <h2 className={h2}>Build with us.</h2>
+            <p className="max-w-[40ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">
+              Every discipline is welcome. Here is how to get involved:
+            </p>
+            <Rows items={WAYS_IN} line="#2f2f33" nameWidth="130px" muted="#bdbdc2" />
+            <div className="mt-2">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-3 border-b border-white pb-2.5 text-xl font-medium tracking-[-0.03em] text-white transition-opacity hover:opacity-80"
+              >
+                Get involved <span aria-hidden>→</span>
+              </Link>
+            </div>
+          </div>
+          <Image
+            src={teamLaunch}
+            alt="MASS members standing with a balloon and payload outside a hangar"
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="aspect-[3/2] w-full rounded-xl object-cover"
+            style={{ objectPosition: "50% 60%" }}
           />
-          {active ? "Active" : "Completed"} · {project.years}
-        </span>
-      </div>
+        </div>
+      </section>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3
-          className="text-2xl"
-          style={{ fontFamily: "var(--font-michroma), sans-serif", color: "var(--mass-paper)" }}
-        >
-          {project.name}
-        </h3>
-        <p
-          className="mt-2 text-[0.7rem] tracking-[0.14em] uppercase"
-          style={{ fontFamily: MONO, color: "var(--mass-highlight)" }}
-        >
-          {project.tagline}
-        </p>
-        <p className="mt-4 flex-1 leading-7 text-slate-300" style={{ fontFamily: BODY }}>
-          {project.blurb}
-        </p>
-        <span
-          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold"
-          style={{ color: "var(--mass-paper)" }}
-        >
-          View project
-          <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">
-            →
-          </span>
-        </span>
-      </div>
-    </Link>
+      <Footer />
+    </div>
   );
 }
