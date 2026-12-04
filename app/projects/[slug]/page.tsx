@@ -26,8 +26,11 @@ const DOTS = ["var(--mass-primary)", "var(--mass-highlight)", "var(--mass-primar
 
 type Props = { params: Promise<{ slug: string }> };
 
+// Stellarscope has its own page in app/projects/stellarscope, so it is left out here.
 export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+  return PROJECTS.filter((project) => project.slug !== "stellarscope").map((project) => ({
+    slug: project.slug,
+  }));
 }
 
 export const dynamicParams = false;
