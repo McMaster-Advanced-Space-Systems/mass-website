@@ -14,6 +14,7 @@ import name from "../public/name.png";
 const NAV_LINKS = [
   { label: "Events", href: "/events", match: [] as string[] },
   { label: "About", href: "/about", match: ["/mass-team"] },
+  { label: "Sponsors", href: "/sponsors", match: [] as string[] },
   { label: "Get involved", href: "/contact", match: ["/recruitment"] },
 ];
 
