@@ -187,9 +187,9 @@ export const PROJECTS: Project[] = [
     status: "past",
     tagline: "Radio astronomy · 21 cm hydrogen line · CAN-ARX",
     blurb:
-      "A collapsible radio telescope that measured radio emissions from the Sun and from hydrogen gas in our galaxy.",
+      "A fully collapsible radio telescope, built as a proof of concept for radio astronomy beyond Earth. It measured the 21 cm hydrogen line from the Sun and other celestial bodies at CAN-ARX in Baie-Saint-Paul, Quebec.",
     details: [
-      "Stellarscope is a collapsible, ground-based radio telescope designed and built by MASS for SEDS Canada's CAN-ARX expedition. The team took it to Baie-Saint-Paul, Quebec, and used it to measure radio emissions from the Sun and from the 21 cm (1420.405 MHz) line of neutral hydrogen in our galaxy.",
+      "Stellarscope is a fully collapsible, ground-based radio telescope designed and built by MASS. We proposed it to SEDS Canada to take part in CAN-ARX, the Analogue Research Expedition, and took it to Baie-Saint-Paul, Quebec, where it measured the 21 cm (1420.405 MHz) hydrogen line from the Sun and from other celestial bodies it swept across.",
       "The telescope became the starting point for a larger goal: linking radio telescopes into a synchronized array, and eventually releasing the design as open source so others can build their own and join the network.",
     ],
     note: "Stellarscope gave students hands-on experience in RF design, mechanical design, signal processing and radio astronomy.",
