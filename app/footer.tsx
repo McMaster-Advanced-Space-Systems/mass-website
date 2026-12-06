@@ -22,8 +22,8 @@ const LINKS = [
   },
   {
     label: "Email",
-    handle: "mass@mcmaster.ca",
-    href: "mailto:mass@mcmaster.ca",
+    handle: "macspace@mcmaster.ca",
+    href: "mailto:macspace@mcmaster.ca",
     icon: "M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.51l10 6.25 10-6.25V6H2Zm20 2.87-10 6.25-10-6.25V18h20V8.87Z",
   },
 ];

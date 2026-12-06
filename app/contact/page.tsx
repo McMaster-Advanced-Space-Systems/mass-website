@@ -559,7 +559,7 @@ export default function ContactPage() {
                   EMAIL
                 </p>
                 <a
-                  href="mailto:mass@mcmaster.ca"
+                  href="mailto:macspace@mcmaster.ca"
                   style={{
                     fontFamily: BODY_FONT,
                     color: "var(--brand-gray)",
@@ -569,7 +569,7 @@ export default function ContactPage() {
                     textUnderlineOffset: "3px",
                   }}
                 >
-                  mass@mcmaster.ca
+                  macspace@mcmaster.ca
                 </a>
               </div>
 
