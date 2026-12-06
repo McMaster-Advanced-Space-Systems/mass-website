@@ -1,4 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import logo from "../public/logo.png";
+import name from "../public/name.png";
 
 // Simple Icons paths (24×24).
 const LINKS = [
@@ -35,58 +38,49 @@ function SocialLink({ link }: { link: (typeof LINKS)[number] }) {
       href={link.href}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
       aria-label={`MASS on ${link.label}`}
-      className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-1 text-sm text-slate-300 transition-colors duration-200 hover:bg-white/5 hover:text-white"
+      className="group flex min-h-11 items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-[#bdbdc2] transition-colors hover:text-white"
     >
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="h-5 w-5 shrink-0">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="h-[18px] w-[18px] shrink-0">
         <path d={link.icon} />
       </svg>
-      <span className="font-semibold text-white">{link.label}</span>
-      <span className="truncate text-xs text-slate-400">{link.handle}</span>
+      <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-white">
+        {link.label}
+      </span>
     </a>
   );
 }
 
+/* Charcoal footer in the same system as the pages: soft corner glow, hard top
+   edge, Inter only (set on the element so it holds on any page). */
 export default function Footer() {
   return (
     <footer
-      className="relative z-10 border-t"
+      className="mass-home relative z-10 border-t border-[#2f2f33] text-white"
       style={{
-        backgroundColor: "var(--mass-black)",
-        borderColor: "rgba(255, 255, 255, 0.1)",
-        color: "var(--mass-white)",
+        background:
+          "radial-gradient(ellipse 90% 140% at 0% 100%, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 65%), #151517",
+        fontFamily: 'var(--font-inter), "Helvetica Neue", Arial, sans-serif',
       }}
     >
-      <div className="mx-auto w-full max-w-page px-6 py-5 sm:px-10">
-        <div className="grid items-center gap-4 md:grid-cols-3">
-          {/* Brand */}
-          <div className="flex items-center gap-4">
-            <Image src="/emblem.png" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
-            <h2 className="text-base font-semibold tracking-tight text-white">
-              McMaster Advanced
-              <br />
-              Space Systems
-            </h2>
-          </div>
+      <div className="mx-auto w-full max-w-page px-6 pt-10 pb-8 sm:px-12">
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <Link
+            href="/"
+            aria-label="MASS — McMaster Advanced Space Systems, home"
+            className="flex shrink-0 items-center gap-3"
+          >
+            <Image src={logo} alt="" className="h-11 w-auto" />
+            <Image src={name} alt="" className="h-[34px] w-auto" />
+          </Link>
 
-          {/* Connect spans the middle + right columns; its links split 2/2. */}
-          <div className="md:col-span-2">
-            <h3 className="px-3 text-xs uppercase tracking-[0.32em] text-slate-400">Connect</h3>
-            <div className="mt-1 grid sm:grid-cols-2">
-              <div className="flex flex-col">
-                {LINKS.slice(0, 2).map((link) => (
-                  <SocialLink key={link.label} link={link} />
-                ))}
-              </div>
-              <div className="flex flex-col">
-                {LINKS.slice(2).map((link) => (
-                  <SocialLink key={link.label} link={link} />
-                ))}
-              </div>
-            </div>
-          </div>
+          <nav aria-label="Connect" className="flex flex-wrap gap-x-8 gap-y-1">
+            {LINKS.map((link) => (
+              <SocialLink key={link.label} link={link} />
+            ))}
+          </nav>
         </div>
 
-        <div className="mt-4 border-t border-white/10 pt-3 text-center text-xs text-slate-400">
+        <div className="mt-6 border-t border-[#2f2f33] pt-4 text-[13px] text-[#929297]">
           © 2026 McMaster Advanced Space Systems. All rights reserved.
         </div>
       </div>
