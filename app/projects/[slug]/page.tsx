@@ -395,7 +395,7 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </div>
             <Link
-              href="/recruitment"
+              href="/contact"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg px-5 font-semibold text-white transition-[filter] hover:brightness-110"
               style={{ backgroundColor: "var(--mass-secondary)" }}
             >

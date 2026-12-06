@@ -10,12 +10,12 @@ import logo from "../public/logo.png";
 import name from "../public/name.png";
 
 /* Links after Home and Projects. `match` lists extra paths that keep the link
-   marked as current (Our team lives under About, Recruitment under Get involved). */
+   marked as current. */
 const NAV_LINKS = [
   { label: "Events", href: "/events", match: [] as string[] },
   { label: "About", href: "/about", match: [] },
   { label: "Sponsors", href: "/sponsors", match: [] as string[] },
-  { label: "Get involved", href: "/contact", match: ["/recruitment"] },
+  { label: "Get involved", href: "/contact", match: [] },
 ];
 
 const PROJECT_GROUPS = [

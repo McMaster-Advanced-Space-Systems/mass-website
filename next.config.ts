@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       },
       // The team roster now lives on the About page.
       { source: "/mass-team", destination: "/about#team", permanent: true },
+      // Recruitment is now part of Get involved.
+      { source: "/recruitment", destination: "/contact#join", permanent: true },
       { source: "/current-projects", destination: "/projects", permanent: true },
       // Project pages that were replaced by the current three projects.
       { source: "/projects/can-sbx", destination: "/projects/solaris", permanent: true },
