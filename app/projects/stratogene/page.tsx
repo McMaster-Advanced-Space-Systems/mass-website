@@ -4,10 +4,12 @@ import Link from "next/link";
 import Nav from "../../nav";
 import Footer from "../../footer";
 import DesignTabs from "./design-tabs";
+import Milestones from "../milestones";
 
 import payload from "../../../public/projects/stratogene/payload.png";
 import teamPhoto from "../../../public/about/can-sbx-2024-team.jpg";
 import seds from "../../../public/projects/stellarscope/sponsors/seds-canada.png";
+import csa from "../../../public/projects/stellarscope/sponsors/csa.png";
 
 export const metadata: Metadata = {
   title: "StratoGene — McMaster Advanced Space Systems",
@@ -102,14 +104,6 @@ function BigLink({
   );
 }
 
-function Check() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="block">
-      <path d="M3 7.5l2.6 2.6L11 4.5" stroke="#fff" strokeWidth="2" strokeLinecap="square" />
-    </svg>
-  );
-}
-
 /* Empty wireframe box. `tone` follows the section it sits in. */
 function Box({
   children,
@@ -186,62 +180,7 @@ export default function StratoGenePage() {
             </p>
           </div>
 
-          {/* Wide screens: horizontal timeline */}
-          <ol className="hidden list-none grid-cols-6 pt-4 md:grid">
-            {MILESTONES.map((m, i) => {
-              const last = i === MILESTONES.length - 1;
-              return (
-                <li key={m.title} className="flex flex-col gap-7">
-                  <div className="relative h-0.5" style={{ background: last ? "transparent" : "#111" }}>
-                    {last ? (
-                      <span
-                        className="absolute -top-[11px] left-0 flex h-6 w-6 items-center justify-center rounded-full bg-[#111]"
-                        style={{ boxShadow: "0 0 0 6px rgba(17,17,17,0.14)" }}
-                      >
-                        <Check />
-                      </span>
-                    ) : (
-                      <span className="absolute -top-1.5 left-0 h-3.5 w-3.5 rounded-full bg-[#111]" />
-                    )}
-                  </div>
-                  <div className="pr-7">
-                    <p className="text-[15px] font-medium text-[#6b6b70]">{m.date}</p>
-                    <p
-                      className={`mt-2.5 leading-[1.25] tracking-[-0.03em] ${
-                        last ? "text-[22px] font-semibold text-[#111]" : "text-xl font-medium text-[#4a4a4f]"
-                      }`}
-                    >
-                      {m.title}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-
-          {/* Small screens: vertical timeline */}
-          <ol className="m-0 flex list-none flex-col gap-6 border-l-2 border-[#111] p-0 pl-6 md:hidden">
-            {MILESTONES.map((m, i) => {
-              const last = i === MILESTONES.length - 1;
-              return (
-                <li key={m.title} className="relative">
-                  <span
-                    className={`absolute top-1 rounded-full bg-[#111] ${
-                      last
-                        ? "-left-[38px] flex h-6 w-6 items-center justify-center"
-                        : "-left-[31px] h-3.5 w-3.5"
-                    }`}
-                  >
-                    {last && <Check />}
-                  </span>
-                  <p className={`tracking-[-0.03em] ${last ? "text-2xl font-semibold" : "text-xl font-medium"}`}>
-                    {m.title}
-                  </p>
-                  <p className="mt-1 text-[15px] text-[#6b6b70]">{m.date}</p>
-                </li>
-              );
-            })}
-          </ol>
+          <Milestones items={MILESTONES} done={MILESTONES.length} />
         </div>
       </section>
 
@@ -328,7 +267,7 @@ export default function StratoGenePage() {
           </div>
           <p className="max-w-[64ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">
             StratoGene was supported by the Canadian Space Agency, SNOLAB and NOSM University. SEDS
-            Canada hosts CAN-SBX, the program that made the flight possible. [What each supporter
+            Canada and the Canadian Space Agency host CAN-SBX, the program that made the flight possible. [What each supporter
             made possible.]
           </p>
           <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
@@ -349,13 +288,20 @@ export default function StratoGenePage() {
             </div>
             <div className="flex flex-col gap-7 border-t border-[#2f2f33] pt-6">
               <p className="text-center text-lg font-semibold uppercase tracking-[0.08em] text-white">
-                CAN-SBX host
+                CAN-SBX hosts
               </p>
-              <div className="flex flex-col items-center">
-                <div className="relative h-32 w-32">
-                  <Image src={seds} alt="SEDS Canada logo" fill sizes="128px" className="object-contain" />
-                </div>
-                <p className="mt-4 text-center text-[15px] text-[#bdbdc2]">SEDS Canada</p>
+              <div className="grid grid-cols-2 gap-8">
+                {[
+                  { src: csa, name: "Canadian Space Agency", alt: "Canadian Space Agency logo" },
+                  { src: seds, name: "SEDS Canada", alt: "SEDS Canada logo" },
+                ].map((host) => (
+                  <div key={host.name} className="flex flex-col items-center">
+                    <div className="relative h-32 w-32">
+                      <Image src={host.src} alt={host.alt} fill sizes="128px" className="object-contain" />
+                    </div>
+                    <p className="mt-4 text-center text-[15px] text-[#bdbdc2]">{host.name}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
