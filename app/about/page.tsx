@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "../nav";
 import Footer from "../footer";
+import TeamDropdowns from "./team";
 
 import canSbxTeam from "../../public/about/can-sbx-2024-team.jpg";
 import canArxTeam from "../../public/about/can-arx-2024-team.jpg";
@@ -209,11 +210,20 @@ export default function AboutPage() {
               also building closer ties with industry and academia, so that every student at Mac
               gets more out of being part of the team.
             </p>
-            <div className="mt-2 flex flex-wrap gap-x-8 gap-y-3">
-              <TextLink href="/mass-team">Meet the team</TextLink>
-              <TextLink href="/contact">Get in touch</TextLink>
-            </div>
           </div>
+        </div>
+      </section>
+
+      {/* Our team: grey, dropdowns */}
+      <section id="team" className="scroll-mt-4" style={{ background: `${glow("dark", "100% 0%")}, #2a2a2d` }}>
+        <div className={`${wrap} flex flex-col gap-10 pt-14 pb-[72px]`}>
+          <div className="grid items-start gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
+            <h2 className={h2}>Our team.</h2>
+            <p className="max-w-[46ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
+              The people who run MASS and the teams behind each project. Open a team to see who is on it.
+            </p>
+          </div>
+          <TeamDropdowns />
         </div>
       </section>
 

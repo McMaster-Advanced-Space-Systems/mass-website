@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
         destination: "/projects",
         permanent: true,
       },
+      // The team roster now lives on the About page.
+      { source: "/mass-team", destination: "/about#team", permanent: true },
       { source: "/current-projects", destination: "/projects", permanent: true },
       // Project pages that were replaced by the current three projects.
       { source: "/projects/can-sbx", destination: "/projects/solaris", permanent: true },

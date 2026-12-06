@@ -13,7 +13,7 @@ import name from "../public/name.png";
    marked as current (Our team lives under About, Recruitment under Get involved). */
 const NAV_LINKS = [
   { label: "Events", href: "/events", match: [] as string[] },
-  { label: "About", href: "/about", match: ["/mass-team"] },
+  { label: "About", href: "/about", match: [] },
   { label: "Sponsors", href: "/sponsors", match: [] as string[] },
   { label: "Get involved", href: "/contact", match: ["/recruitment"] },
 ];
