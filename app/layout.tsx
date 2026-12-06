@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Michroma, Archivo_Narrow, Julius_Sans_One, Space_Grotesk, Hanken_Grotesk, Inter, JetBrains_Mono, Space_Mono } from "next/font/google";
+import { Michroma, Archivo_Narrow, Julius_Sans_One, Space_Grotesk, Hanken_Grotesk, Inter, Space_Mono } from "next/font/google";
 import "./globals.css";
 
 const archivoNarrow = Archivo_Narrow({
@@ -37,12 +37,6 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-inter",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
 });
 
 const spaceMono = Space_Mono({
