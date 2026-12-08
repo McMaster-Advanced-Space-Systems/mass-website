@@ -139,7 +139,7 @@ export default function SolarisPage() {
       >
         <div className={`${wrap} flex flex-col gap-7 pt-9 pb-11`}>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className={h2}>From concept to the stratosphere.</h2>
+            <h2 className={h2}>Timeline</h2>
             <p className="text-base text-[#4a4a4f]">
               Status: <strong className="font-semibold text-[#111]">Active</strong> · [#] of{" "}
               {MILESTONES.length} milestones
@@ -156,7 +156,7 @@ export default function SolarisPage() {
       {/* What we are building: black */}
       <section style={{ background: `${glow("dark", "100% 50%")}, #151517` }}>
         <div className={`${wrap} flex flex-col gap-12 pt-14 pb-24`}>
-          <h2 className={h2}>What we are building.</h2>
+          <h2 className={h2}>Overview</h2>
           <div className="flex flex-col gap-5">
             <p className="max-w-[64ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">
               SOLARIS investigates how atmospheric distortion from the ground up to approximately 30
@@ -179,7 +179,7 @@ export default function SolarisPage() {
       <section style={{ background: `${glow("dark", "0% 0%")}, #2a2a2d` }}>
         <div className={`${wrap} flex flex-col gap-8 pt-14 pb-24`}>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className={h2}>Our sponsors.</h2>
+            <h2 className={h2}>Sponsors</h2>
             <TextLink href="/contact">Become a sponsor</TextLink>
           </div>
           <p className="max-w-[64ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">

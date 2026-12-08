@@ -103,9 +103,8 @@ export default function SponsorsPage() {
         }}
       >
         <div className={`${wrap} flex flex-col gap-7 pt-44 pb-24 lg:pb-32`}>
-          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#d6d6da]">Sponsors</p>
           <h1 className="max-w-[14ch] text-[clamp(3rem,7.5vw,6rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-            Help us build for space.
+            Sponsors
           </h1>
           <p className="max-w-[40ch] text-[clamp(1.05rem,1.8vw,1.375rem)] leading-[1.45] tracking-[-0.01em] text-[#e6e6ea]">
             [One or two sentences on what MASS builds and why sponsors matter.]
@@ -123,7 +122,7 @@ export default function SponsorsPage() {
       <section style={{ background: `${glow("light", "100% 100%")}, #ffffff`, color: "#111" }}>
         <div className={`${wrap} flex flex-col gap-12 pt-14 pb-24`}>
           <div className="grid items-start gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <h2 className={h2}>Why sponsor MASS.</h2>
+            <h2 className={h2}>Why sponsor</h2>
             <Box className="!justify-start !p-6 !text-left !text-lg !leading-normal lg:max-w-[52ch]">
               [Why a company or organization would sponsor MASS: the students, the projects, the
               reach.]
@@ -148,7 +147,7 @@ export default function SponsorsPage() {
       >
         <div className={`${wrap} flex flex-col gap-10 pt-14 pb-24`}>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className={h2}>Our sponsors.</h2>
+            <h2 className={h2}>Our sponsors</h2>
             <p className="text-base text-[#bdbdc2]">Thank you for backing student space.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 border-t border-[#434347] pt-8 md:grid-cols-4">
@@ -183,7 +182,7 @@ export default function SponsorsPage() {
       <section style={{ background: `${glow("dark", "100% 50%")}, #151517` }}>
         <div className={`${wrap} flex flex-col gap-10 pt-14 pb-24`}>
           <div className="grid items-start gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <h2 className={h2}>Ways to sponsor.</h2>
+            <h2 className={h2}>Ways to sponsor</h2>
             <p className="max-w-[44ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">
               [Short intro to the sponsorship options: funding, equipment, services.]
             </p>
@@ -204,7 +203,7 @@ export default function SponsorsPage() {
       <section style={{ background: `${glow("light", "0% 100%")}, #ffffff`, color: "#111" }}>
         <div className={`${wrap} flex flex-wrap items-end justify-between gap-8 py-[72px]`}>
           <div className="flex flex-col gap-5">
-            <h2 className={h2}>Become a sponsor.</h2>
+            <h2 className={h2}>Become a sponsor</h2>
             <p className="max-w-[44ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#4a4a4f]">
               Get in touch and we will share the sponsorship package and answer your questions.
             </p>

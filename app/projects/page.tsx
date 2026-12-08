@@ -168,9 +168,8 @@ export default function ProjectsPage() {
         }}
       >
         <div className={`${wrap} flex flex-col gap-7 pt-44 pb-20`}>
-          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#d6d6da]">Projects</p>
           <h1 className="text-[clamp(3rem,7.5vw,6rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-            What we build.
+            Projects
           </h1>
           <p className="max-w-[44ch] text-[clamp(1.05rem,1.8vw,1.375rem)] leading-[1.45] tracking-[-0.01em] text-[#e6e6ea]">
             MASS designs, builds and flies its own hardware, mostly for expeditions run by SEDS
@@ -183,7 +182,7 @@ export default function ProjectsPage() {
       {active.length > 0 && (
         <section style={{ background: `${glow("light", "100% 0%")}, #ffffff`, color: "#111" }}>
           <div className={`${wrap} pt-14 pb-16`}>
-            <h2 className={`${h2} mb-2`}>Active.</h2>
+            <h2 className={`${h2} mb-2`}>Active</h2>
             {active.map((project, i) => (
               <ProjectRow key={project.slug} project={project} tone="light" first={i === 0} />
             ))}
@@ -195,7 +194,7 @@ export default function ProjectsPage() {
       {complete.length > 0 && (
         <section style={{ background: `${glow("dark", "0% 0%")}, #2a2a2d` }}>
           <div className={`${wrap} pt-14 pb-14`}>
-            <h2 className={`${h2} mb-2`}>Complete.</h2>
+            <h2 className={`${h2} mb-2`}>Completed</h2>
             {complete.map((project, i) => (
               <ProjectRow
                 key={project.slug}
@@ -213,7 +212,7 @@ export default function ProjectsPage() {
       <section style={{ background: `${glow("dark", "100% 50%")}, #151517` }}>
         <div className={`${wrap} flex flex-wrap items-end justify-between gap-8 py-[72px]`}>
           <div className="flex flex-col gap-5">
-            <h2 className={h2}>Build the next one with us.</h2>
+            <h2 className={h2}>Join us</h2>
             <p className="max-w-[44ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">
               Open year round. No experience needed.
             </p>

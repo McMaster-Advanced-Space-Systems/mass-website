@@ -45,9 +45,8 @@ export default function EventsPage() {
       {/* Intro: black */}
       <section style={{ background: `${glow("dark", "100% 100%")}, #151517` }}>
         <div className={`${wrap} flex flex-col gap-7 pt-44 pb-24`}>
-          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#929297]">Events</p>
           <h1 className="max-w-[16ch] text-[clamp(2.75rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-            Come meet the team.
+            Events
           </h1>
           <p className="max-w-[52ch] text-[clamp(1.05rem,1.8vw,1.375rem)] leading-[1.45] tracking-[-0.01em] text-[#bdbdc2]">
             We run industry nights, workshops and talks throughout the year. Every event is open

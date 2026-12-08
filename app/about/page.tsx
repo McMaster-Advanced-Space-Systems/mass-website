@@ -65,7 +65,7 @@ export default function AboutPage() {
               McMaster Advanced Space Systems
             </p>
             <h1 className="text-[clamp(3rem,7.5vw,6rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-              About us.
+              About us
             </h1>
             <p className="max-w-[32ch] text-[clamp(1.05rem,1.8vw,1.375rem)] leading-[1.45] tracking-[-0.01em] text-[#e6e6ea]">
               A student-run engineering team at McMaster University. We design, build and test
@@ -92,7 +92,7 @@ export default function AboutPage() {
       <section style={{ background: `${glow("light", "100% 100%")}, #ffffff`, color: "#111" }}>
         <div className={`${wrap} grid items-start gap-10 pt-14 pb-[72px] lg:grid-cols-[5fr_7fr] lg:gap-16`}>
           <div className="flex flex-col gap-7">
-            <h2 className={h2}>We build for space.</h2>
+            <h2 className={h2}>What we do</h2>
             <p className="max-w-[40ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#4a4a4f]">
               MASS is a technical engineering club focused on space and space-adjacent technology.
               Most of our 85 members study engineering, and students from science and other
@@ -120,7 +120,7 @@ export default function AboutPage() {
       {/* We learn by building: grey */}
       <section style={{ background: `${glow("dark", "0% 0%")}, #2a2a2d` }}>
         <div className={`${wrap} flex flex-col gap-12 pt-14 pb-[72px]`}>
-          <h2 className={h2}>We learn by building.</h2>
+          <h2 className={h2}>How we learn</h2>
           <div className="grid items-start gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
             <figure className="m-0">
               <Image
@@ -171,7 +171,7 @@ export default function AboutPage() {
       <section style={{ background: `${glow("dark", "0% 50%")}, #151517` }}>
         <div className={`${wrap} grid items-center gap-10 pt-14 pb-[72px] lg:grid-cols-[7fr_5fr] lg:gap-16`}>
           <div className="flex flex-col gap-7">
-            <h2 className={h2}>Beyond the lab.</h2>
+            <h2 className={h2}>Community</h2>
             <p className="max-w-[46ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">
               Outside the lab, we run technical workshops, co-host Industry Night with other
               McMaster space teams, and take part in community events to share what we do.
@@ -196,7 +196,7 @@ export default function AboutPage() {
       {/* Aiming higher: white */}
       <section style={{ background: `${glow("light", "100% 100%")}, #ffffff`, color: "#111" }}>
         <div className={`${wrap} grid items-start gap-10 pt-14 pb-[72px] lg:grid-cols-[5fr_7fr] lg:gap-16`}>
-          <h2 className={h2}>We aim higher every year.</h2>
+          <h2 className={h2}>Our story</h2>
           <div className="flex flex-col gap-6">
             <p className="max-w-[46ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#4a4a4f]">
               McMaster Advanced Space Systems (MASS) is a student-led team focused on advancing
@@ -218,7 +218,7 @@ export default function AboutPage() {
       <section id="team" className="scroll-mt-4" style={{ background: `${glow("dark", "100% 0%")}, #2a2a2d` }}>
         <div className={`${wrap} flex flex-col gap-10 pt-14 pb-[72px]`}>
           <div className="grid items-start gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <h2 className={h2}>Our team.</h2>
+            <h2 className={h2}>Our team</h2>
             <p className="max-w-[46ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
               The people who run MASS and the teams behind each project. Open a team to see who is on it.
             </p>

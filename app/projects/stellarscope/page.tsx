@@ -213,7 +213,7 @@ export default function StellarscopePage() {
       <section style={{ background: `${glow("light", "100% 100%")}, #ffffff`, color: "#111" }}>
         <div className={`${wrap} flex flex-col gap-7 pt-9 pb-11`}>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className={h2}>From concept to the field.</h2>
+            <h2 className={h2}>Timeline</h2>
             <p className="text-base text-[#4a4a4f]">
               Status: <strong className="font-semibold text-[#111]">Completed</strong> · 4 of 4
               milestones
@@ -296,7 +296,7 @@ export default function StellarscopePage() {
       {/* Why we built it: grey */}
       <section style={{ background: `${glow("dark", "0% 0%")}, #2a2a2d` }}>
         <div className={`${wrap} flex flex-col gap-12 pt-14 pb-24`}>
-          <h2 className={h2}>Why we built it.</h2>
+          <h2 className={h2}>Why we built it</h2>
           <div className="flex flex-col gap-5">
             <p className="text-xl leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
               Stellarscope is a fully collapsible radio telescope. It was built as a proof of
@@ -338,7 +338,7 @@ export default function StellarscopePage() {
       >
         <div className={`${wrap} flex flex-col gap-10 pt-14 pb-24`}>
           <div className="grid items-start gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <h2 className={h2}>How it works.</h2>
+            <h2 className={h2}>How it works</h2>
             <p className="max-w-[44ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#4a4a4f]">
               Stellarscope is three systems working together. Pick a team to see its design and how
               it came together.
@@ -352,7 +352,7 @@ export default function StellarscopePage() {
       <section style={{ background: `${glow("dark", "100% 0%")}, #2a2a2d` }}>
         <div className={`${wrap} flex flex-col gap-12 pt-14 pb-24`}>
           <div className="grid items-start gap-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <h2 className={h2}>What we measured.</h2>
+            <h2 className={h2}>Results</h2>
             <p className="max-w-[44ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
               Stellarscope accurately measured the hydrogen line at 1420 MHz from the Sun and from
               other celestial bodies it swept across. The H1 peak stands clearly above the
@@ -395,7 +395,7 @@ export default function StellarscopePage() {
       <section style={{ background: `${glow("dark", "50% 100%")}, #151517` }}>
         <div className={`${wrap} flex flex-col gap-8 pt-14 pb-24`}>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className={h2}>Thank you to our sponsor and hosts.</h2>
+            <h2 className={h2}>Sponsors and hosts</h2>
             <TextLink href="/contact">Become a sponsor</TextLink>
           </div>
           <p className="max-w-[64ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">
@@ -488,7 +488,7 @@ export default function StellarscopePage() {
       <section style={{ background: `${glow("dark", "0% 0%")}, #2a2a2d` }}>
         <div className={`${wrap} grid items-start gap-10 pt-14 pb-24 lg:grid-cols-[5fr_7fr] lg:gap-16`}>
           <div className="flex flex-col gap-7">
-            <h2 className={h2}>Connect with us.</h2>
+            <h2 className={h2}>Contact</h2>
             <p className="max-w-[40ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
               Questions about Stellarscope, or want to be part of what we build next? Get in touch.
             </p>

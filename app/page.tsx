@@ -378,7 +378,7 @@ export default function Home() {
           className={`${wrap} grid items-start gap-12 pt-14 pb-24 lg:grid-cols-[5fr_7fr] lg:gap-16`}
         >
           <div className="flex flex-col gap-7">
-            <h2 className={h2}>Build with us.</h2>
+            <h2 className={h2}>Get involved</h2>
             <p className="max-w-[40ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#bdbdc2]">
               Every discipline is welcome. Here is how to get involved:
             </p>

@@ -136,9 +136,8 @@ export default function GetInvolvedPage() {
         }}
       >
         <div className={`${wrap} flex flex-col gap-6 pt-44 pb-16 lg:pb-20`}>
-          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#929297]">Get involved</p>
           <h1 className="text-[clamp(3rem,7.5vw,5.5rem)] font-medium leading-none tracking-[-0.04em]">
-            Build with us.
+            Get involved
           </h1>
           <p className="max-w-[40ch] text-[clamp(1.05rem,1.8vw,1.375rem)] leading-[1.45] tracking-[-0.01em] text-[#c9c9ce]">
             Join the club, sponsor our projects, collaborate with us, or ask us anything.
@@ -151,7 +150,7 @@ export default function GetInvolvedPage() {
         <div className={`${wrap} py-14 sm:py-[72px]`}>
           <div className={split}>
             <div>
-              <h2 className={h2}>Join the club.</h2>
+              <h2 className={h2}>Join</h2>
               <p className="mt-5 max-w-[34ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#4a4a4f]">
                 Open year round, and no experience needed. We take students of every level and
                 program who are ready to learn and build.
@@ -199,7 +198,7 @@ export default function GetInvolvedPage() {
       <section style={{ background: `${glow("dark", "0% 0%")}, #2a2a2d` }}>
         <div className={`${wrap} py-14 sm:py-[72px]`}>
           <div className={split}>
-            <h2 className={h2}>Sponsor us.</h2>
+            <h2 className={h2}>Sponsor</h2>
             <div>
               <p className="max-w-[34ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
                 Support a student-built mission to the stratosphere. Sponsorship details and current
@@ -219,7 +218,7 @@ export default function GetInvolvedPage() {
       <section style={{ background: `${glow("dark", "0% 50%")}, #151517` }}>
         <div className={`${wrap} py-14 sm:py-[72px]`}>
           <div className={split}>
-            <h2 className={h2}>Collaborate.</h2>
+            <h2 className={h2}>Collaborate</h2>
             <div>
               <p className="max-w-[34ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#c9c9ce]">
                 We work with organizations, labs and other clubs. If you have a project, facility or
@@ -239,7 +238,7 @@ export default function GetInvolvedPage() {
       <section style={{ background: `${glow("light", "100% 100%")}, #ffffff`, color: "#111" }}>
         <div className={`${wrap} py-14 sm:py-[72px]`}>
           <div className={split}>
-            <h2 className={h2}>Other positions and questions.</h2>
+            <h2 className={h2}>Questions</h2>
             <div>
               <p className="max-w-[34ch] text-xl leading-[1.55] tracking-[-0.01em] text-[#4a4a4f]">
                 Other openings are posted on our Instagram. For anything else, email us.
