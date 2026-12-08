@@ -44,15 +44,10 @@ export default function Nav() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -bottom-20 -z-10 backdrop-blur"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(16, 16, 16, 0.9) 0%, rgba(16, 16, 16, 0.82) 60%, rgba(16, 16, 16, 0) 100%)",
-          maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
-        }}
+        className="pointer-events-none absolute inset-0 -z-10 border-b border-[#2f2f33] backdrop-blur"
+        style={{ background: "rgba(16, 16, 16, 0.9)" }}
       />
-      <div className="mx-auto flex max-w-page items-center justify-between px-6 py-6 sm:px-12">
+      <div className="mx-auto flex max-w-page items-center justify-between px-6 py-5 sm:px-12">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -65,7 +60,7 @@ export default function Nav() {
             width={591}
             height={658}
             priority
-            className="h-19 w-auto"
+            className="h-16 w-auto"
           />
           <Image
             src={name}
@@ -73,7 +68,7 @@ export default function Nav() {
             width={1106}
             height={338}
             priority
-            className="h-13 w-auto"
+            className="h-11 w-auto"
           />
         </Link>
 
